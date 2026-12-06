@@ -7,7 +7,6 @@
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/bakr-pages.css') }}">
     <link rel="stylesheet" href="{{ asset('css/bakr-contact.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bakr-voices.css') }}">
 @endpush
 
 @section('content')
@@ -99,7 +98,7 @@
                     @error('rating') <div class="bk-field-error">{{ $message }}</div> @enderror
                     <label class="bk-check">
                         <input type="checkbox" name="share_publicly" value="1" @checked(old('share_publicly'))>
-                        <span>You may show my feedback on this page after your team approves it. Show only my first name, never my e-mail.</span>
+                        <span>You may show my feedback on the BAKR homepage after your team approves it. Show only my first name, never my e-mail.</span>
                     </label>
                 </div>
 
@@ -128,8 +127,6 @@
         </aside>
     </div>
 </section>
-
-@include('partials.student-voices', ['feedback' => $feedback, 'average' => $average, 'sectionId' => 'feedback'])
 
 <section class="bk-cta-strip">
     <div class="container">

@@ -16,13 +16,13 @@ use App\Models\User;
  * Privacy rules enforced here, not in the view:
  *  - counts only, never individual rows, names, contact details, grades,
  *    income, documents, or free text;
- *  - any group smaller than MIN_GROUP_SIZE is hidden ("Fewer than 10").
+ *  - shares are exact (they add up to 100); a group with no data has no row.
  */
 class PublicAnalyticsService
 {
     public const MIN_GROUP_SIZE = 10;
 
-    /** The About page statistics, read live from the database (groups smaller than MIN_GROUP_SIZE are hidden). */
+    /** The About page statistics, read live from the database (exact shares that add up to 100). */
     public function summary(): array
     {
         return $this->fromDatabase();
@@ -30,7 +30,7 @@ class PublicAnalyticsService
 
     /**
      * Add stroke-dasharray geometry for a donut drawn on a circle of circumference 100.
-     * Hidden (small) groups are left out of the ring and listed as "Fewer than N".
+     * Every group with data gets its slice.
      */
     public function donut(array $rows): array
     {
@@ -44,6 +44,15 @@ class PublicAnalyticsService
         }
 
         return $rows;
+    }
+
+    /** The biggest $n groups plus one "other" group holding the rest, so the shares cover the whole. */
+    private function topWithOther(array $counts, int $n, string $otherLabel): array
+    {
+        $top = array_slice($counts, 0, $n, true);
+        $rest = array_sum(array_slice($counts, $n, null, true));
+
+        return $rest > 0 ? $top + [$otherLabel => $rest] : $top;
     }
 
     /** A round axis step (1, 2, 5 × 10ⁿ) so four gridlines carry whole, readable numbers. */
@@ -162,7 +171,7 @@ class PublicAnalyticsService
         $profiles = $current->count();
         $topRows = $this->prepare($topScholarships);
         foreach ($topRows as &$row) {   // share of ALL profiles, not of this top five
-            $row['percent'] = $row['hidden'] || ! $profiles ? null : (int) round($row['count'] / $profiles * 100);
+            $row['percent'] = ! $profiles ? null : (int) round($row['count'] / $profiles * 100);
         }
         unset($row);
 
@@ -189,7 +198,7 @@ class PublicAnalyticsService
                 ],
                 'campus' => [
                     'title' => 'Where students study',
-                    'note' => 'Share of students by campus. Small groups are not shown.',
+                    'note' => 'Share of students by campus.',
                     'rows' => $this->donut($this->prepare($campus)),
                 ],
                 'top_scholarships' => [
@@ -199,8 +208,8 @@ class PublicAnalyticsService
                 ],
                 'programs' => [
                     'title' => 'Most common programs',
-                    'note' => 'Share of students in the five largest programs.',
-                    'rows' => $this->prepare(array_slice($program, 0, 5, true)),
+                    'note' => 'Share of all students: the five largest programs, then everything else.',
+                    'rows' => $this->prepare($this->topWithOther($program, 5, 'Other programs')),
                 ],
             ],
             'min_group' => self::MIN_GROUP_SIZE,
@@ -208,24 +217,36 @@ class PublicAnalyticsService
     }
 
     /**
-     * Turn [label => count] into rows with a percentage, hiding small groups so a
-     * handful of students can never be singled out.
+     * Turn [label => count] into rows with each group's real share of the whole. The whole-number percentages
+     * use the largest-remainder method, so they add up to exactly 100 (no 99 / 101 from rounding). A group with
+     * no students has no row at all, so nothing is shown for data that does not exist yet.
      *
      * @param  array<string,int>  $counts
-     * @return array<int,array{label:string,count:?int,percent:?int,hidden:bool}>
+     * @return array<int,array{label:string,count:int,percent:int,hidden:bool}>
      */
     public function prepare(array $counts): array
     {
+        $counts = array_filter($counts, fn ($c) => $c > 0);
         $total = array_sum($counts);
+        if ($total === 0) {
+            return [];
+        }
+
+        $exact = $floors = [];
+        foreach ($counts as $label => $count) {
+            $exact[$label] = $count / $total * 100;
+            $floors[$label] = (int) floor($exact[$label]);
+        }
+        $left = 100 - array_sum($floors);
+        $order = array_keys($exact);
+        usort($order, fn ($a, $b) => ($exact[$b] - $floors[$b]) <=> ($exact[$a] - $floors[$a]));
+        foreach (array_slice($order, 0, $left) as $label) {
+            $floors[$label]++;
+        }
+
         $rows = [];
         foreach ($counts as $label => $count) {
-            $hidden = $count < self::MIN_GROUP_SIZE;
-            $rows[] = [
-                'label' => $label,
-                'count' => $hidden ? null : $count,
-                'percent' => $hidden || $total === 0 ? null : (int) round($count / $total * 100),
-                'hidden' => $hidden,
-            ];
+            $rows[] = ['label' => $label, 'count' => $count, 'percent' => $floors[$label], 'hidden' => false];
         }
 
         return $rows;

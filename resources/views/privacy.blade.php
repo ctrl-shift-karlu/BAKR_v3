@@ -93,7 +93,7 @@
                 <li><strong>To match you with scholarships.</strong> BAKR's rules check each scholarship's published limits, and the AI matcher reviews your matching form against each scholarship's requirements.</li>
                 <li><strong>To help providers monitor their scholars:</strong> maintaining documents, stipend releases, scholar status and correction requests.</li>
                 <li><strong>To contact you:</strong> sign-in details, password reset links, replies to your messages and updates from your provider.</li>
-                <li><strong>To show anonymous totals</strong> on the About page. Only combined counts are shown, and any group of fewer than 10 people is hidden.</li>
+                <li><strong>To show anonymous totals</strong> on the About page. Only combined counts and percentages are shown, never names, contact details, grades, income or documents.</li>
                 <li><strong>To keep BAKR safe:</strong> sign-in checks, limits on repeated attempts and preventing misuse.</li>
             </ul>
             <p>We never sell your information or use it for advertising.</p>

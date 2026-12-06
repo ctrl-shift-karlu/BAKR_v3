@@ -127,6 +127,17 @@ class AboutPageTest extends TestCase
             ->assertDontSee('Not approved yet')->assertDontSee('l@x.com');
     }
 
+    public function test_shares_are_exact_and_add_up_to_100_and_empty_groups_have_no_row(): void
+    {
+        $service = app(PublicAnalyticsService::class);
+        $rows = $service->prepare(['A' => 1, 'B' => 1, 'C' => 1, 'Zero' => 0]);
+
+        $this->assertSame(['A', 'B', 'C'], array_column($rows, 'label'));   // no row for a group with no data
+        $this->assertSame(100, array_sum(array_column($rows, 'percent')));          // 34 + 33 + 33, never 99
+        $this->assertSame(100, array_sum(array_column($service->prepare(['X' => 7, 'Y' => 5, 'Z' => 2, 'W' => 1]), 'percent')));
+        $this->assertSame([], $service->prepare([]));
+    }
+
     public function test_scholarships_matched_most_counts_only_active_scholarships(): void
     {
         $base = ['sector' => 'private', 'provider' => 'p', 'overview' => 'x', 'benefits' => [], 'documents' => [], 'rules' => []];

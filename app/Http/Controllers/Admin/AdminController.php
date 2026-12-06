@@ -22,6 +22,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rule;
@@ -450,6 +451,26 @@ class AdminController extends Controller
         return back()->with('status', $account->name.' is now '.($data['status'] === 'active' ? 'active and can sign in.' : 'deactivated and cannot sign in.'));
     }
 
+    /**
+     * Permanently deletes a STUDENT account (students are deleted, not deactivated). Their matching answers,
+     * matches and consents go with it (cascading foreign keys); they are signed out first. Scholar and provider
+     * accounts are never deleted here.
+     */
+    public function destroyAccount(int $user): RedirectResponse
+    {
+        $account = $this->managed($user);
+        abort_unless($account->role === 'student', 403);
+
+        $name = $account->name;
+        DB::transaction(function () use ($account) {
+            $account->endSessions();
+            DB::table(config('auth.passwords.users.table', 'password_reset_tokens'))->where('email', $account->email)->delete();
+            $account->delete();
+        });
+
+        return back()->with('status', $name.'\'s student account and matching answers were deleted.');
+    }
+
     /** E-mails a password-reset link to an active account (the admin never sees or sets passwords). */
     public function sendReset(int $user): RedirectResponse
     {
@@ -546,6 +567,14 @@ class AdminController extends Controller
             'approve' => 'Approved: this feedback can now appear on the public site.',
             'hide' => 'Hidden from the public site.',
         });
+    }
+
+    /** Permanently deletes one contact / feedback message (the row is removed from `contact_messages`). */
+    public function destroyMessage(int $message): RedirectResponse
+    {
+        ContactMessage::findOrFail($message)->delete();
+
+        return back()->with('status', 'Message deleted.');
     }
 
     /** A student, scholar or provider account (never an admin, never yourself). */

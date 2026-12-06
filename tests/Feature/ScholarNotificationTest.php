@@ -141,6 +141,6 @@ class ScholarNotificationTest extends TestCase
 
         $this->scholar($this->account('scholar', 'ana@example.test'));
         $this->assertSame(1, $totals()['Scholars monitored']);
-        $this->get('/about')->assertOk()->assertSee('Scholars monitored')->assertSee('Not enough students yet');
+        $this->get('/about')->assertOk()->assertSee('Scholars monitored')->assertSee('Nothing to show yet')->assertDontSee('Fewer than');
     }
 }

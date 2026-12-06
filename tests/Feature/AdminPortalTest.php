@@ -236,6 +236,52 @@ class AdminPortalTest extends TestCase
         $this->assertNull($question->fresh()->approved_at);
     }
 
+    public function test_the_admin_deletes_student_accounts_but_never_scholar_or_provider_ones(): void
+    {
+        $student = $this->account('stu@bakr.test', 'student');
+        $scholar = $this->account('sch@bakr.test', 'scholar');
+        $this->actingAs($this->admin());
+
+        $this->get('/admin/accounts?role=student')->assertOk()->assertSee('Delete account')->assertDontSee('Deactivate');
+        $this->delete("/admin/accounts/{$student->id}")->assertSessionHas('status');
+        $this->assertDatabaseMissing('users', ['id' => $student->id]);
+
+        $this->delete("/admin/accounts/{$scholar->id}")->assertForbidden();
+        $this->assertDatabaseHas('users', ['id' => $scholar->id]);
+        $this->delete("/admin/accounts/{$this->admin()->id}")->assertNotFound();   // admins are not manageable here
+        $this->assertDatabaseHas('users', ['id' => $this->admin()->id]);
+    }
+
+    public function test_the_scholarships_page_is_a_logo_list_with_search_and_filters(): void
+    {
+        $this->actingAs($this->admin());
+        $html = $this->get('/admin/scholarships')->assertOk()->getContent();
+
+        $this->assertSame(Scholarship::count(), substr_count($html, 'class="sl-row"'));
+        $this->assertSame(Scholarship::count(), substr_count($html, 'class="sl-logo"'));
+        $this->assertStringContainsString('data-sl-filter="old"', $html);
+        $this->assertStringContainsString('Last checked against the official source', $html);
+        $this->assertStringContainsString('css/bakr-admin-scholarships.css', $html);
+        $this->assertStringContainsString('js/bakr-admin-scholarships.js', $html);
+    }
+
+    public function test_the_admin_can_delete_a_message_for_good_and_only_the_admin(): void
+    {
+        $m = ContactMessage::create(['topic' => 'feedback', 'name' => 'Ben', 'email' => 'ben@example.test', 'message' => 'Great tool!', 'share_publicly' => true, 'approved_at' => now()]);
+        $other = ContactMessage::create(['topic' => 'question', 'name' => 'Ana', 'email' => 'ana@example.test', 'message' => 'Keep me']);
+
+        $this->actingAs($this->account('stu@bakr.test', 'student'))->delete("/admin/messages/{$m->id}")->assertForbidden();
+        $this->assertDatabaseHas('contact_messages', ['id' => $m->id]);
+
+        $this->actingAs($this->admin());
+        $this->get('/admin/messages')->assertOk()->assertSee('Delete this message?');
+        $this->delete("/admin/messages/{$m->id}")->assertSessionHas('status');
+        $this->assertDatabaseMissing('contact_messages', ['id' => $m->id]);
+        $this->assertDatabaseHas('contact_messages', ['id' => $other->id]);
+        $this->assertFalse(ContactMessage::publicFeedback()->whereKey($m->id)->exists());
+        $this->delete("/admin/messages/{$m->id}")->assertNotFound();
+    }
+
     public function test_the_admin_replies_to_a_message_by_email_from_inside_bakr(): void
     {
         Mail::fake();

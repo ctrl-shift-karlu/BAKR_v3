@@ -27,7 +27,7 @@
     @endif
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/bakr-busy.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bakr-dark.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bakr-dark.css') }}?v={{ filemtime(public_path('css/bakr-dark.css')) }}">
 </head>
 <body data-page="@yield('page')">
 

@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .bk-msg { padding: clamp(48px, 7vw, 84px) 0; }
-.bk-msg-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(20px, 3vw, 36px); align-items: stretch; }   /* form + side panel share one height (owner, 2026-12-03) */
+.bk-msg-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(20px, 3vw, 36px); align-items: start; }   /* side panel is only as tall as its text (owner, 2026-12-06; was stretch 2026-12-03) */
 
 .bk-msg-kicker { display: inline-block; font-size: var(--text-xs); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); }
 
@@ -69,6 +69,7 @@
 
 /* "what happens next" */
 .bk-msg-side {
+  align-self: start;   /* just tall enough for its text, top-aligned with the form (owner, 2026-12-06) */
   padding: clamp(22px, 3vw, 32px); border-radius: 22px; color: var(--vanilla);
   background: radial-gradient(420px 240px at 100% 0%, rgba(184, 145, 47, .24), transparent 65%), linear-gradient(190deg, var(--green-700), var(--green-900) 70%);
   box-shadow: 0 1px 0 rgba(255, 255, 255, .25) inset, 0 28px 54px -26px rgba(20, 58, 43, .6);

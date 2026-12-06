@@ -9,7 +9,7 @@
  * Only BAKR's own static files (css/, js/, images/) are cached, so the app opens fast.
  * Bump VERSION whenever offline.html or this file changes.
  */
-const VERSION = 'bakr-v27';   // 2026-12-05: matching form without the GWA scale question (student-form.js)
+const VERSION = 'bakr-v31';   // 2026-12-06: still hero photo + homepage spacing (bakr-home.css), voices carousel, contact + auth layout
 // A page that has not started answering after this long counts as unreachable (the request keeps going in the
 // background; nothing is cancelled). Long enough for a slow but working server.
 const PAGE_TIMEOUT_MS = 20000;

@@ -237,11 +237,13 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('analytics', [AdminController::class, 'analytics'])->name('analytics');
         Route::get('analytics/export.xlsx', [AdminController::class, 'exportAnalytics'])->middleware('throttle:20,1')->name('analytics.export');
         Route::get('accounts', [AdminController::class, 'accounts'])->name('accounts');
+        Route::delete('accounts/{user}', [AdminController::class, 'destroyAccount'])->whereNumber('user')->name('accounts.destroy');
         Route::patch('accounts/{user}/status', [AdminController::class, 'updateStatus'])->whereNumber('user')->name('accounts.status');
         Route::post('accounts/{user}/reset-link', [AdminController::class, 'sendReset'])->middleware('throttle:10,1')->whereNumber('user')->name('accounts.reset');
         Route::get('scholarships', [AdminController::class, 'scholarships'])->name('scholarships');
         Route::get('messages', [AdminController::class, 'messages'])->name('messages');
         Route::patch('messages/{message}', [AdminController::class, 'updateMessage'])->whereNumber('message')->name('messages.update');
+        Route::delete('messages/{message}', [AdminController::class, 'destroyMessage'])->whereNumber('message')->name('messages.destroy');
         Route::post('messages/{message}/reply', [AdminController::class, 'replyMessage'])->whereNumber('message')->middleware('throttle:20,1')->name('messages.reply');
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('logout');
     });

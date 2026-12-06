@@ -5,7 +5,7 @@
      A chart whose groups are all under the privacy minimum says so ($few) instead of looking empty or stale. --}}
 @php
     $few = fn (array $rows) => ! collect($rows)->contains(fn ($r) => ! $r['hidden']);
-    $fewNote = 'Not enough students yet: this chart fills in once a group has '.$insights['min_group'].' or more.';
+    $fewNote = 'Nothing to show yet: this fills in as students complete their matching form.';
     $c = $insights['charts'];
     $trend = $c['trend']['geo'];
     $top = $c['top_scholarships'];
@@ -115,7 +115,7 @@
                                     <i class="bk-swatch bk-c{{ $i }}" aria-hidden="true"></i>
                                     <span>{{ $row['label'] }}</span>
                                     @if ($row['hidden'])
-                                        <em>Fewer than {{ $insights['min_group'] }}</em>
+                                        
                                     @else
                                         <strong>{{ $row['percent'] }}%</strong>
                                     @endif
@@ -142,7 +142,7 @@
                                         <div class="bk-bar-label">
                                             <span>{{ $row['label'] }}</span>
                                             @if ($row['hidden'])
-                                                <em>Fewer than {{ $insights['min_group'] }}</em>
+                                                
                                             @else
                                                 <strong>{{ $row['percent'] }}%</strong>
                                             @endif
@@ -161,7 +161,7 @@
 
         <aside class="bk-privacy-note" aria-label="How privacy is protected">
             <i class="bi bi-shield-lock" aria-hidden="true"></i>
-            <p><strong>Your privacy comes first.</strong> This page shows only combined totals. It never shows anyone's name, contact details, grades, income or documents. Any group with fewer than {{ $insights['min_group'] }} students is hidden, so nobody, including you, can be picked out.</p>
+            <p><strong>Your privacy comes first.</strong> This page shows only combined totals. It never shows anyone's name, contact details, grades, income or documents. Shares are whole-number percentages of the group as a whole, never a single person's answers.</p>
         </aside>
     </div>
 </section>

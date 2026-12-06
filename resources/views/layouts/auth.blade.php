@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="{{ asset('css/student-auth.css') }}">
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/bakr-busy.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bakr-dark.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bakr-dark.css') }}?v={{ filemtime(public_path('css/bakr-dark.css')) }}">
     <script src="{{ asset('js/bakr-theme.js') }}"></script>
 </head>
 <body class="sa-body sa-auth @yield('body', 'is-student')">
@@ -63,7 +63,8 @@
                         <div class="alert alert-danger rounded-3 border-0 py-2 small" role="alert">@yield('error_summary', 'Please check the highlighted fields.')</div>
                     @endif
 
-                    @yield('card')
+                    {{-- Only this part scrolls when the screen is short; the page itself never does (owner, 2026-12-06). --}}
+                    <div class="sa-auth-scroll">@yield('card')</div>
 
                     @hasSection('foot')<div class="sa-auth-foot">@yield('foot')</div>@endif
                     {{-- Every sign-in page (all four portals) links the Privacy Policy (2026-11-21). --}}

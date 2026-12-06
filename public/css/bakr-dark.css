@@ -311,29 +311,31 @@
    Light mode keeps a light wash so the photo stays bright; dark mode dims the photo
    and fades the bottom edge into the dark page so nothing glows. */
 :root[data-theme="dark"] .bk-page-hero {
-  --hero-wash-left: .72; --hero-wash-mid: .5; --hero-wash-right: .32;
+  --hero-wash-left: .5; --hero-wash-mid: .28; --hero-wash-right: .08;
   background:
-    linear-gradient(0deg, var(--page-bg) 0%, rgba(14, 24, 19, 0) 26%),
+    linear-gradient(0deg, var(--page-bg) 0%, rgba(14, 24, 19, 0) 14%),
     linear-gradient(90deg, rgba(8, 18, 13, var(--hero-wash-left)) 0%, rgba(8, 18, 13, var(--hero-wash-mid)) 55%, rgba(8, 18, 13, var(--hero-wash-right)) 100%),
     var(--page-hero-image, none) center / cover no-repeat,
     #0b140f;
 }
-:root[data-theme="dark"] .bk-page-hero::after { opacity: .5; }
+:root[data-theme="dark"] .bk-page-hero::after { opacity: .35; }
+/* The photo shows through in every hero; white text keeps a soft shadow so it stays readable on it (owner, 2026-12-06). */
+:root[data-theme="dark"] :is(.bk-page-hero, .dash .dash-hero) :is(h1, p, .bk-crumbs) { text-shadow: 0 2px 14px rgba(0, 0, 0, .5); }
 
 :root[data-theme="dark"] .bk-hero::before {
   background:
-    linear-gradient(0deg, var(--page-bg) 0%, rgba(14, 24, 19, 0) 34%),
-    linear-gradient(96deg, rgba(8, 18, 13, .88) 0%, rgba(8, 18, 13, .7) 45%, rgba(8, 18, 13, .5) 100%);
+    linear-gradient(0deg, var(--page-bg) 0%, rgba(14, 24, 19, 0) 20%),
+    linear-gradient(96deg, rgba(8, 18, 13, .6) 0%, rgba(8, 18, 13, .3) 46%, rgba(8, 18, 13, .06) 100%);
 }
-:root[data-theme="dark"] .bk-hero-bg img { filter: brightness(.8) saturate(.9); }
+:root[data-theme="dark"] .bk-hero-bg img { filter: brightness(.95) saturate(1); }   /* photo clearly visible (owner, 2026-12-06) */
 
 :root[data-theme="dark"] .dash .dash-hero::before {
-  background: linear-gradient(100deg, rgba(8, 18, 13, .96) 10%, rgba(10, 24, 17, .86) 50%, rgba(10, 24, 17, .66));
+  background: linear-gradient(100deg, rgba(8, 18, 13, .82) 10%, rgba(10, 24, 17, .55) 50%, rgba(10, 24, 17, .16));
 }
-:root[data-theme="dark"] .dash .dash-hero-photo { filter: brightness(.75) saturate(.85); }
+:root[data-theme="dark"] .dash .dash-hero-photo { filter: brightness(.95) saturate(1); }
 
 @media (max-width: 767.98px) {
-  :root[data-theme="dark"] .bk-hero::before { background: linear-gradient(180deg, rgba(8, 18, 13, .82), rgba(8, 18, 13, .7) 55%, var(--page-bg)); }
+  :root[data-theme="dark"] .bk-hero::before { background: linear-gradient(180deg, rgba(8, 18, 13, .5), rgba(8, 18, 13, .38) 55%, var(--page-bg)); }
 }
 
 /* ---------- Home: featured scholarships heading (was fixed dark green) ---------- */
@@ -538,3 +540,9 @@
 /* Admin › Accounts › Deactivate confirmation (2026-12-03) */
 :root[data-theme="dark"] .ac-confirm .ac-confirm-email { color: #eef3ee; }
 :root[data-theme="dark"] .ac-confirm .ac-confirm-check { background: #2a1715; border-color: #6b2c25; color: #e6e1d8; }
+
+/* Homepage (2026-12-06): step cards and process items sit on a soft surface with a quiet edge, not a bright outline. */
+:root[data-theme="dark"] .nx-step { background: #15241c; border-color: rgba(255, 255, 255, .1); }
+:root[data-theme="dark"] .nx-step:hover { border-color: rgba(201, 164, 67, .55); }
+:root[data-theme="dark"] .nx-local-item { background: #15241c; border-color: rgba(255, 255, 255, .1); }
+:root[data-theme="dark"] .nx-step-n { color: rgba(255, 255, 255, .07); }

@@ -28,7 +28,8 @@
     <link rel="stylesheet" href="{{ asset('css/bakr-admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/bakr-dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/bakr-busy.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bakr-dark.css') }}">
+    @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/bakr-dark.css') }}?v={{ filemtime(public_path('css/bakr-dark.css')) }}">
     <script src="{{ asset('js/bakr-theme.js') }}"></script>
 </head>
 <body class="dash is-app pv-body">

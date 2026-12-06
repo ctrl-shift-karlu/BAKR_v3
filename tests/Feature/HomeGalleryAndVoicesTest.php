@@ -63,10 +63,11 @@ class HomeGalleryAndVoicesTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('id="student-voices"', false)->assertDontSee('What students say');
 
         ContactMessage::create(['topic' => 'feedback', 'name' => 'Lea Santos', 'email' => 'lea@example.test', 'message' => 'Very helpful for my TES', 'rating' => 5, 'share_publicly' => true, 'approved_at' => now()]);
+        // Shared feedback is shown on the homepage only, as a carousel; the Contact page no longer lists it.
+        $this->get('/')->assertSee('data-voices-track', false)->assertSee('js/bakr-voices.js', false);
         $this->get('/contact')->assertOk()
-            ->assertSee('id="feedback"', false)
-            ->assertSee('What students say')
-            ->assertSee('Very helpful for my TES')
-            ->assertSee('css/bakr-voices.css', false);
+            ->assertDontSee('What students say')
+            ->assertDontSee('Very helpful for my TES')
+            ->assertDontSee('css/bakr-voices.css', false);
     }
 }

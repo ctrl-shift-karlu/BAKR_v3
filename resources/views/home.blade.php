@@ -15,8 +15,8 @@
 @endpush
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/bakr-home.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/bakr-voices.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/bakr-home.css') }}?v={{ filemtime(public_path('css/bakr-home.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/bakr-voices.css') }}?v={{ filemtime(public_path('css/bakr-voices.css')) }}">
 @endpush
 
 @section('content')

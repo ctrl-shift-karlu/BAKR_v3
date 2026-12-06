@@ -3,19 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactMessageRequest;
-use App\Models\ContactMessage;
 use App\Services\ContactMessageService;
 
 /** Public Contact page: shows approved public feedback and saves + e-mails messages to the BAKR team. */
 class ContactController extends Controller
 {
-    /** Shows the Contact page with up to six approved feedback quotes and their average rating. */
+    /** Shows the Contact page (approved feedback is shown on the homepage only, owner 2026-12-06). */
     public function show()
     {
-        $feedback = ContactMessage::publicFeedback()->latest('approved_at')->limit(6)->get();
-        $average = ContactMessage::publicFeedback()->whereNotNull('rating')->avg('rating');
-
-        return view('contact', compact('feedback', 'average'));
+        return view('contact');
     }
 
     /**

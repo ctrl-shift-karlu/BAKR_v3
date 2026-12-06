@@ -561,7 +561,10 @@
 .bk-bar-label em { font-style: normal; font-size: var(--text-xs); color: var(--ins-muted); }
 .bk-bar { height: 6px; border-radius: 999px; background: var(--ins-track); overflow: hidden; }
 .bk-bar span { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--c0); transition: width 1s cubic-bezier(.2, .7, .3, 1) .15s; }
-.bk-bars li:not(:first-child) .bk-bar span { background: var(--c1); }
+/* Green and gold take turns (owner, 2026-12-06): 1 dark green, 2 gold, 3 green, 4 gold, 5 green. */
+.bk-bars li:nth-child(odd):not(:first-child) .bk-bar span { background: var(--c1); }
+.bk-bars li:nth-child(even) .bk-bar span { background: var(--c3); }
+.bk-bars li:nth-child(even) .bk-rank { background: var(--c3); color: #3d2e08; }
 .js-reveal .bk-insights:not(.is-visible) .bk-bar span { width: 0; }
 
 .bk-chart-foot { display: flex; gap: 8px; align-items: flex-start; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--ins-line); font-size: var(--text-caption); line-height: 1.5; color: var(--ins-muted); }

@@ -83,7 +83,26 @@
                     <button type="submit" class="dash-btn is-soft is-sm"><i class="bi {{ $m->approved_at ? 'bi-eye-slash' : 'bi-megaphone' }}" aria-hidden="true"></i>{{ $m->approved_at ? 'Hide from public site' : 'Show on public site' }}</button>
                 </form>
             @endif
+            <div class="dash-danger-zone">
+                <button type="button" class="dash-btn is-danger-soft is-sm" data-open-dialog="delete-msg-{{ $m->id }}"><i class="bi bi-trash3" aria-hidden="true"></i>Delete</button>
+            </div>
         </div>
+
+        <dialog class="dash-dialog dash-confirm" id="delete-msg-{{ $m->id }}" aria-labelledby="delete-msg-title-{{ $m->id }}">
+            <form method="POST" action="{{ route('admin.messages.destroy', $m->id) }}" data-busy="Deleting the message…">
+                @csrf
+                @method('DELETE')
+                <div class="dash-dialog-body">
+                    <span class="dash-confirm-icon" aria-hidden="true"><i class="bi bi-trash3"></i></span>
+                    <h2 id="delete-msg-title-{{ $m->id }}">Delete this message?</h2>
+                    <p>The message from {{ $m->name }} is removed for good{{ $m->approved_at ? ' and no longer shown on the public site' : '' }}. This can't be undone.</p>
+                </div>
+                <div class="dash-dialog-foot">
+                    <button type="button" class="dash-btn is-soft" data-close-dialog autofocus>Cancel</button>
+                    <button type="submit" class="dash-btn is-danger"><i class="bi bi-trash3" aria-hidden="true"></i>Delete</button>
+                </div>
+            </form>
+        </dialog>
     </article>
 @empty
     <div class="dash-card"><p class="dash-empty"><i class="bi bi-inbox" aria-hidden="true"></i>{{ $show === 'open' ? 'No open messages.' : 'No messages yet.' }}</p></div>

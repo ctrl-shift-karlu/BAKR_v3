@@ -3,7 +3,7 @@
 @section('title', 'Accounts')
 @section('photo', 'opt/dnsc_gate.jpg')
 @section('heading')<em>Accounts</em>@endsection
-@section('sub', 'Student, scholar and provider accounts. Deactivating blocks sign-in without deleting anything. Passwords and matching answers are never shown.')
+@section('sub', 'Student, scholar and provider accounts. You can delete a student account; scholar and provider accounts can only be deactivated, which blocks sign-in without deleting anything. Passwords and matching answers are never shown.')
 
 @section('content')
 @php
@@ -105,6 +105,11 @@
                                 @csrf
                                 <button type="submit" class="dash-btn is-soft is-sm"><i class="bi bi-envelope" aria-hidden="true"></i>Send reset link</button>
                             </form>
+                            @if ($role === 'student')
+                                <div class="dash-danger-zone">
+                                    <button type="button" class="dash-btn is-danger-soft is-sm" data-open-dialog="delete-acc-{{ $u->id }}"><i class="bi bi-trash3" aria-hidden="true"></i>Delete account</button>
+                                </div>
+                            @else
                             <div class="dash-danger-zone">
                                 <form method="POST" action="{{ route('admin.accounts.status', $u->id) }}"
                                       data-deactivate-name="{{ $u->name }}" data-deactivate-email="{{ $u->email }}"
@@ -115,6 +120,7 @@
                                     <button type="submit" class="dash-btn is-danger-soft is-sm"><i class="bi bi-person-slash" aria-hidden="true"></i>Deactivate</button>
                                 </form>
                             </div>
+                            @endif
                         @else
                             <form method="POST" action="{{ route('admin.accounts.status', $u->id) }}">
                                 @csrf
@@ -122,6 +128,29 @@
                                 <input type="hidden" name="status" value="active">
                                 <button type="submit" class="dash-btn is-sm"><i class="bi bi-person-check" aria-hidden="true"></i>Reactivate</button>
                             </form>
+                            @if ($role === 'student')
+                                <div class="dash-danger-zone">
+                                    <button type="button" class="dash-btn is-danger-soft is-sm" data-open-dialog="delete-acc-{{ $u->id }}"><i class="bi bi-trash3" aria-hidden="true"></i>Delete account</button>
+                                </div>
+                            @endif
+                        @endif
+                        @if ($role === 'student')
+                            <dialog class="dash-dialog dash-confirm" id="delete-acc-{{ $u->id }}" aria-labelledby="delete-acc-title-{{ $u->id }}">
+                                <form method="POST" action="{{ route('admin.accounts.destroy', $u->id) }}" data-busy="Deleting the account…">
+                                    @csrf
+                                    @method('DELETE')
+                                    <div class="dash-dialog-body">
+                                        <span class="dash-confirm-icon" aria-hidden="true"><i class="bi bi-trash3"></i></span>
+                                        <h2 id="delete-acc-title-{{ $u->id }}">Delete {{ $u->name }}?</h2>
+                                        <p class="ac-confirm-email">{{ $u->email }}</p>
+                                        <p>The student account, matching answers and results are removed for good and they are signed out now. This can't be undone.</p>
+                                    </div>
+                                    <div class="dash-dialog-foot">
+                                        <button type="button" class="dash-btn is-soft" data-close-dialog autofocus>Cancel</button>
+                                        <button type="submit" class="dash-btn is-danger"><i class="bi bi-trash3" aria-hidden="true"></i>Delete</button>
+                                    </div>
+                                </form>
+                            </dialog>
                         @endif
                     </div>
                 </td>
@@ -137,7 +166,7 @@
 {{-- Deactivate: the same red confirmation as Terminate / Sign out (owner, 2026-12-03). Every row's Deactivate
      fills in that account's name, e-mail (and provider) and form action. Cancel takes the focus, so Enter or a
      double tap never deactivates; a provider account (a whole office's portal) also needs the tick box. --}}
-@if ($users->contains(fn ($u) => $u->status === 'active'))
+@if ($role !== 'student' && $users->contains(fn ($u) => $u->status === 'active'))
 <dialog class="dash-dialog dash-confirm ac-confirm" id="confirm-deactivate" aria-labelledby="deactivate-title" aria-describedby="deactivate-text">
     <form method="POST" action="" data-deactivate-form data-busy="Deactivating the account…" data-busy-sub="Signing them out of BAKR">
         @csrf

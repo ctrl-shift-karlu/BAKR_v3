@@ -560,10 +560,8 @@
   .bk-hero-copy > * { animation: bk-hero-rise .7s ease backwards; }
   .bk-hero-copy > :nth-child(2) { animation-delay: .08s; } .bk-hero-copy > :nth-child(3) { animation-delay: .16s; }
   .bk-hero-copy > :nth-child(4) { animation-delay: .24s; } .bk-hero-copy > :nth-child(5) { animation-delay: .32s; }
-  .bk-hero-bg img { animation: bk-hero-zoom 30s ease-in-out infinite alternate; }
   @keyframes bk-hero-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 }
-@keyframes bk-hero-zoom { to { transform: scale(1.07); } }
 
 @media (max-width: 991.98px) {
   .bk-hero { min-height: 0; padding: calc(var(--nav-offset) + 20px) 0 52px; }
@@ -637,4 +635,45 @@
   .bk-hero-providers li { width: 52px; }
   .bk-provider-logo { width: 48px; height: 48px; border-width: 2px; }
   .bk-hero-providers li > span:last-child { font-size: var(--text-xs); }
+}
+
+/* ==========================================================================
+   SPACING + PHONES (owner, 2026-12-06)
+   One vertical rhythm for the whole homepage (every gap is a clamp(), so it breathes on a desktop and tightens on
+   a phone), and a still hero photo (the slow zoom was removed). Colours come from the role tokens (--text-strong,
+   --ink-soft, --page-bg, --border), so text and backgrounds swap together in light and dark mode.
+   ========================================================================== */
+.bk-hero-bg img { animation: none; transform: none; }   /* the photo stays still */
+
+.bakr-intro-section { padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 24px) clamp(28px, 4vw, 48px); }
+.bakr-intro-inner > * + * { margin-top: clamp(14px, 2vw, 20px); }
+.bakr-intro-section p { max-width: 62ch; margin-inline: auto; line-height: 1.7; color: var(--ink-soft); }
+
+.bk-glance { padding: 0 0 clamp(32px, 4vw, 56px); }
+.nx-steps { padding-top: 0; padding-bottom: clamp(40px, 5vw, 64px); }
+.nx-steps .row { --bs-gutter-y: clamp(14px, 2vw, 24px); }
+
+.nx-scholarship-strip, .nx-photo-section, .nx-faq { padding-block: clamp(48px, 6vw, 88px); }
+.nx-strip-heading { margin-bottom: clamp(24px, 3.2vw, 44px); }
+.nx-strip-heading .nx-lead { max-width: 60ch; line-height: 1.7; }
+.nx-photo-section .nx-lead { margin-bottom: 20px; }
+.nx-local-list { gap: clamp(10px, 1.4vw, 16px); }
+.bk-voices { padding-block: clamp(48px, 6vw, 80px); }
+.bk-voices .text-center { margin-bottom: clamp(22px, 3vw, 36px) !important; }
+.nx-faq .text-center { margin-bottom: clamp(24px, 3.4vw, 40px) !important; }
+.nx-faq-list { gap: clamp(10px, 1.2vw, 14px); }
+
+@media (max-width: 575.98px) {
+  .bk-hero { padding: calc(var(--nav-offset) + 16px) 0 40px; }
+  .bk-hero h1 { margin-bottom: 14px; }
+  .bk-hero-copy > p { margin-bottom: 22px; font-size: var(--text-sm); line-height: 1.65; }
+  .bk-hero-grid { gap: 28px; }
+  .bakr-gallery-band { padding-block: 20px; }
+  .bk-ledger-intro { padding: 28px 22px; }
+  .bk-ledger-cell { padding: 22px; }
+  .nx-step, .bakr-dnsc-card-body { padding-inline: 20px; }
+  .nx-faq-item summary { padding: 15px 16px; }
+  .nx-faq-answer { padding: 0 16px 16px; }
+  .nx-scholarship-strip .text-center.mt-5, .nx-scholarship-strip .mt-5 { margin-top: 28px !important; }
+  .nx-photo-section .row { --bs-gutter-y: 20px; }
 }

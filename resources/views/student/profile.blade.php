@@ -40,7 +40,7 @@ What BAKR used to find your matches. Only you can see this page.
 <div class="sp-grid-2" id="versions">
     @include('student.partials.versions', ['history' => $history])
     <div class="sp-note"><i class="bi bi-shield-lock-fill"></i>
-        <span>Your answers are encrypted, and only you can see them. The public About page shows anonymous totals only, and any group of fewer than 10 students is hidden. BAKR never asks you to upload documents.</span></div>
+        <span>Your answers are encrypted, and only you can see them. The public About page shows anonymous totals and percentages only, never names or answers. BAKR never asks you to upload documents.</span></div>
 </div>
 @endsection
 

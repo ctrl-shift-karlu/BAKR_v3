@@ -53,6 +53,6 @@ class ContactFormTest extends TestCase
         ContactMessage::create(['topic' => 'feedback', 'name' => 'B', 'email' => 'b@x.com', 'message' => 'Approved and shared', 'rating' => 4, 'share_publicly' => true, 'approved_at' => now()]);
 
         $this->assertSame(1, ContactMessage::publicFeedback()->count());
-        $this->get('/contact')->assertOk()->assertSee('Approved and shared')->assertDontSee('Clear and helpful site');
+        $this->get('/')->assertOk()->assertSee('Approved and shared')->assertDontSee('Clear and helpful site');
     }
 }

@@ -1,0 +1,60 @@
+/* BAKR — Admin › Scholarships: a read-only health list with each provider's logo (owner, 2026-12-06).
+   Rows are a grid on wide screens and stacked blocks on phones; nothing scrolls sideways. */
+.dash .sl-sum { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin: 0 0 var(--dash-gap); color: var(--dash-ink-soft); font-size: var(--text-sm); }
+.dash .sl-sum b { margin-right: .3rem; font-size: var(--text-xl); color: var(--dash-text-strong); }
+
+.dash .sl-bar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: var(--dash-gap); }
+.dash .sl-bar[hidden] { display: none; }
+.dash .sl-search { flex: 1 1 240px; display: flex; align-items: center; gap: .5rem; padding: 0 .9rem; min-height: 42px; border-radius: 12px; background: var(--dash-card); border: 1px solid var(--dash-line); color: var(--dash-ink-faint); }
+.dash .sl-search:focus-within { border-color: var(--dash-accent); }
+.dash .sl-search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; color: var(--dash-ink); font: inherit; font-size: var(--text-sm); }
+.dash .sl-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.dash .sl-chip { display: inline-flex; align-items: center; gap: .3rem; min-height: 38px; padding: 0 .9rem; border-radius: 999px; border: 1px solid var(--dash-line); background: var(--dash-card); color: var(--dash-ink); font: inherit; font-size: var(--text-caption); font-weight: 500; cursor: pointer; }
+.dash .sl-chip em { font-style: normal; opacity: .65; }
+.dash .sl-chip[aria-pressed="true"] { background: var(--dash-accent); border-color: var(--dash-accent); color: #fff; }
+
+.dash .sl-list { background: var(--dash-card); border: 1px solid var(--dash-line); border-radius: 20px; box-shadow: var(--dash-shadow-card); overflow: hidden; }
+.dash .sl-cols, .dash .sl-row { display: grid; grid-template-columns: 56px minmax(0, 1.4fr) 128px minmax(0, 1.5fr) 64px 72px 72px; gap: 14px; align-items: center; padding: 0 var(--dash-pad); }
+.dash .sl-cols { min-height: 44px; background: var(--dash-surface); border-bottom: 1px solid var(--dash-line); font-size: var(--text-xs); font-weight: 600; color: var(--dash-ink-soft); }
+.dash .sl-row { min-height: 80px; padding-block: 10px; border-bottom: 1px solid var(--dash-line); transition: background-color .15s ease, box-shadow .15s ease; }
+.dash .sl-row[hidden] { display: none; }
+.dash .sl-row:hover { background: linear-gradient(90deg, var(--dash-gold-tint), transparent 65%); box-shadow: inset 4px 0 0 var(--dash-gold); }
+.dash .is-num { text-align: center; }
+.dash .sl-row .is-num b { display: block; font-size: var(--text-title); color: var(--dash-text-strong); }
+.dash .sl-row .is-num small { display: block; font-size: var(--text-xs); color: var(--dash-ink-faint); }
+
+/* The logo sits on a white tile so dark-mode pages still show every provider's mark. */
+.dash .sl-logo { width: 48px; height: 48px; object-fit: contain; padding: 4px; border-radius: 12px; background: #fff; border: 1px solid var(--dash-line); }
+.dash .sl-name strong { font-size: var(--text-md); color: var(--dash-text-strong); }
+.dash .sl-name small { display: block; margin-top: 2px; font-size: var(--text-caption); color: var(--dash-ink-soft); }
+
+.dash .sl-fresh { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; gap: 10px; align-items: center; font-size: var(--text-caption); color: var(--dash-ink-soft); }
+.dash .sl-track { height: 7px; border-radius: 99px; background: var(--viz-track); overflow: hidden; }
+.dash .sl-track i { display: block; height: 100%; border-radius: 99px; background: var(--viz-good); }
+.dash .sl-track.is-old i { background: var(--viz-warn); }
+.dash .sl-fresh em { font-style: normal; font-weight: 600; font-size: var(--text-xs); }
+.dash .sl-fresh em.is-ok { color: var(--dash-ok); }
+.dash .sl-fresh em.is-old { color: var(--dash-gold-text); }
+
+.dash .sl-none { margin: 0; padding: 28px; text-align: center; color: var(--dash-ink-soft); }
+.dash .sl-none[hidden] { display: none; }
+.dash .sl-none i { margin-right: .4rem; }
+
+/* Tablets: drop the freshness bar's tag spacing; Phones: each row becomes a stacked block. */
+@media (max-width: 1199.98px) {
+  .dash .sl-cols, .dash .sl-row { grid-template-columns: 52px minmax(0, 1.3fr) 118px minmax(0, 1.4fr) 56px 64px 64px; gap: 10px; }
+}
+@media (max-width: 899.98px) {
+  .dash .sl-cols { display: none; }
+  .dash .sl-row { grid-template-columns: 52px minmax(0, 1fr); gap: 6px 12px; padding-block: 14px; }
+  .dash .sl-row > [role="cell"]:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .dash .sl-row > [role="cell"]:nth-child(n + 3) { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; align-items: center; text-align: right; }
+  .dash .sl-row > [role="cell"]:nth-child(n + 3)::before { content: attr(data-label); font-size: var(--text-xs); color: var(--dash-ink-faint); text-align: left; flex: none; max-width: 45%; }
+  .dash .sl-row > .sl-fresh { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; }
+  .dash .sl-row > .sl-fresh::before { display: none; }
+  .dash .sl-row .is-num b, .dash .sl-row .is-num small { display: inline; }
+  .dash .sl-row .is-num small { margin-left: .4rem; }
+  .dash .sl-chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .dash .sl-chip { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .dash .sl-row { transition: none; } }
